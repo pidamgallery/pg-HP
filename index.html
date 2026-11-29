@@ -114,6 +114,12 @@ body {display:block;}
 }
 @media (orientation: portrait) and (min-width: 600px) and (max-width: 1100px) and (any-pointer: coarse) {
   .portrait-home { max-width: 760px; }
+  .portrait-home .moon-art {
+    /* Reserve space for the heading and all three rows under browser chrome. */
+    width: min(80%, calc((100vh - 22.5rem) * 720 / 730));
+    width: min(80%, calc((100svh - 22.5rem) * 720 / 730));
+    margin-inline: auto;
+  }
   .portrait-home nav { gap: 14px; margin-block: 20px; }
   .portrait-home nav a { min-height: 58px; font-size: 1.125rem; }
 }
