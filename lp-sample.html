@@ -104,9 +104,103 @@ body > .sample-art.viewport-art { position:relative; width:min(100%, calc((100sv
 body > .sample-art.viewport-art > img { display:block; position:static; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
 }
 </style>
+<style id="phone-portrait-samples">
+.portrait-samples { display: none; }
+@media (max-width: 599px) and (orientation: portrait) {
+  html { scroll-snap-type: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { min-height: 0; background: #f7f4eb; }
+  body > .sample-art.viewport-art { display: none; }
+  .portrait-samples {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    padding: 12px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+    color: #28221d;
+    font: 16px/1.6 system-ui, sans-serif;
+  }
+  .portrait-samples .home-link,
+  .portrait-samples .sample-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 13px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .portrait-samples .home-link { width: fit-content; font-size: .875rem; }
+  .portrait-samples a:focus-visible { outline-color: #775a2f; }
+  .portrait-samples header { margin: 17px 0 22px; text-align: center; }
+  .portrait-samples .eyebrow { font: 600 .8125rem/1.4 Georgia, serif; letter-spacing: .2em; }
+  .portrait-samples h1 { margin: 7px 0; font: 600 clamp(1.4rem, 6.25vw, 2rem)/1.4 "Yu Mincho", "Hiragino Mincho ProN", serif; }
+  .portrait-samples header p { margin: 0; font-size: .9375rem; }
+  .portrait-card {
+    margin-block: 0 16px;
+    overflow: hidden;
+    border: 1px solid #d6cfc2;
+    border-radius: 13px;
+    background: #fffcf6;
+    color: var(--card-ink);
+  }
+  .portrait-card:last-child { margin-bottom: 0; }
+  .portrait-card svg { display: block; width: 100%; height: auto; }
+  .portrait-card section { padding: 13px 16px 16px; text-align: center; }
+  .portrait-card .industry { margin: 0; font-size: .875rem; letter-spacing: .08em; }
+  .portrait-card h2 { margin: 2px 0 6px; font: 600 1.7rem/1.35 "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif; }
+  .portrait-card .description { margin: 0 0 12px; font-size: 1rem; }
+  .portrait-card .sample-button { font-weight: 650; }
+  .portrait-card .sample-button:active { background: #eee8dd; }
+}
+</style>
 </head><body><main class="sample-art viewport-art" style="--art-ratio: 1.7777777777777777"><img src="images/LP_sample.jpg" alt="HP・LP制作のLPサンプル一覧"><a class="sample-link sui" href="https://pidamgallery.github.io/lp-sample-sui/" target="_blank" rel="noopener noreferrer" aria-label="美容室Sui サンプルLP（別タブで開きます）"></a>
 <a class="sample-link kakurega" href="https://pidamgallery.github.io/lp-sample-kakurega/" target="_blank" rel="noopener noreferrer" aria-label="喫茶 隠れ家 サンプルLP（別タブで開きます）"></a>
 <a class="sample-link shinrou" href="https://pidamgallery.github.io/lp-sample-shinrou/" target="_blank" rel="noopener noreferrer" aria-label="神狼運輸 サンプルLP（別タブで開きます）"></a><div class="layout-navigation"><a class="back-btn" href="index.html">← トップページへ戻る</a></div></main>
+
+<main class="portrait-samples">
+  <a class="home-link" href="index.html">トップページへ戻る</a>
+  <header>
+    <p class="eyebrow" lang="en">LANDING PAGE DESIGN</p>
+    <h1>想いが伝わる、LP制作。</h1>
+    <p>美容室・古民家カフェ・運送会社の制作サンプル</p>
+  </header>
+  <article class="portrait-card" style="--card-ink: #17443e">
+    <svg viewBox="145 303 527 347" width="527" height="347" role="img" aria-label="美容室SUIでのヘアスタイリング">
+      <image href="images/LP_sample.jpg" width="1920" height="1080"/>
+    </svg>
+    <section>
+      <p class="industry">美容室</p>
+      <h2>SUI</h2>
+      <p class="description">自然体の美しさを引き出す、やさしく上質なサロン。</p>
+      <a class="sample-button" href="https://pidamgallery.github.io/lp-sample-sui/" aria-label="美容室SUIのLPを見る">LPを見る</a>
+    </section>
+  </article>
+  <article class="portrait-card" style="--card-ink: #513528">
+    <svg viewBox="705 305 509 345" width="509" height="345" role="img" aria-label="古民家カフェ 喫茶 隠れ家ののれん">
+      <image href="images/LP_sample.jpg" width="1920" height="1080"/>
+    </svg>
+    <section>
+      <p class="industry">古民家カフェ</p>
+      <h2>喫茶 隠れ家</h2>
+      <p class="description">のれんの先に広がる、ほっとするひととき。</p>
+      <a class="sample-button" href="https://pidamgallery.github.io/lp-sample-kakurega/" aria-label="喫茶 隠れ家のLPを見る">LPを見る</a>
+    </section>
+  </article>
+  <article class="portrait-card" style="--card-ink: #183963">
+    <svg viewBox="1246 303 530 347" width="530" height="347" role="img" aria-label="狼のイラストが描かれた神狼運輸のトラック">
+      <image href="images/LP_sample.jpg" width="1920" height="1080"/>
+    </svg>
+    <section>
+      <p class="industry">運送会社</p>
+      <h2>神狼運輸</h2>
+      <p class="description">大切な荷物と想いを届ける、力強さと信頼感。</p>
+      <a class="sample-button" href="https://pidamgallery.github.io/lp-sample-shinrou/" aria-label="神狼運輸のLPを見る">LPを見る</a>
+    </section>
+  </article>
+</main>
 
 <script>
 (()=>{const nav=document.querySelector('.layout-navigation');
