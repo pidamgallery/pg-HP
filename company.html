@@ -200,7 +200,7 @@ body {display:block;}
 <link rel="stylesheet" href="portrait-layout.css">
 <link rel="stylesheet" href="guide-viewer.css">
 <script src="guide-viewer.js" defer></script>
-<style id="tablet-continuous-artwork">
+<style id="tablet-companion-layout">
 @media (orientation: portrait) and (min-width: 768px) and (max-width: 1100px) and (any-pointer: coarse) {
   html { scroll-snap-type: none; }
   .companion-screen { display: block; height: auto; min-height: 0; scroll-snap-align: none; }
@@ -208,6 +208,17 @@ body {display:block;}
     width: 100%; height: auto; max-height: none; aspect-ratio: auto;
   }
   .companion-screen > .page-block.viewport-art > img { height: auto; }
+}
+@media (orientation: landscape) and (min-width: 768px) and (min-height: 500px) and (max-height: 1100px) and (any-pointer: coarse) {
+  .companion-screen > #company-contact {
+    width: min(100%, calc((100svh - 4.5rem) * 16 / 9));
+    height: auto;
+    aspect-ratio: auto;
+  }
+  .companion-screen > #company-contact > img { height: auto; }
+}
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1100px) and (any-pointer: coarse),
+       (orientation: landscape) and (min-width: 768px) and (min-height: 500px) and (max-height: 1100px) and (any-pointer: coarse) {
   #company-contact > .layout-navigation {
     position: static;
     flex-wrap: wrap;
