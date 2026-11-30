@@ -29,6 +29,11 @@ body {display:block;}
 <link rel="stylesheet" href="portrait-layout.css">
 <link rel="stylesheet" href="guide-viewer.css">
 <script src="guide-viewer.js" defer></script>
+<style id="tablet-return-position">
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1100px) and (any-pointer: coarse) {
+  .support-sheet .back-btn { top: 24px; }
+}
+</style>
 </head><body data-portrait-layout><main aria-label="はじめてのAIサポート"><section class="support-sheet"><img src="images/beginner-support-v2.png" alt="はじめてのAIサポート・個別サポートのご案内"><a class="back-btn" href="support.html">← AI Supportへ戻る</a></section></main>
 <main class="site-portrait">
 <header><a class="mobile-back" href="support.html">AI Supportへ戻る</a>

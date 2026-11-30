@@ -200,6 +200,27 @@ body {display:block;}
 <link rel="stylesheet" href="portrait-layout.css">
 <link rel="stylesheet" href="guide-viewer.css">
 <script src="guide-viewer.js" defer></script>
+<style id="tablet-continuous-artwork">
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1100px) and (any-pointer: coarse) {
+  html { scroll-snap-type: none; }
+  .companion-screen { display: block; height: auto; min-height: 0; scroll-snap-align: none; }
+  .companion-screen > .page-block.viewport-art {
+    width: 100%; height: auto; max-height: none; aspect-ratio: auto;
+  }
+  .companion-screen > .page-block.viewport-art > img { height: auto; }
+  #company-contact > .layout-navigation {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    padding: .75rem;
+  }
+  #company-contact > .layout-navigation .back-btn {
+    min-height: 44px;
+  }
+}
+</style>
 </head>
 <body data-portrait-layout id="page-top">
 
@@ -231,7 +252,7 @@ body {display:block;}
   <!-- 4枚目: company4.jpg -->
   <section class="companion-screen">
 <div class="page-block viewport-art" id="company-contact" style="--art-ratio: 1.92">
-    <img class="bg" src="images/company4.jpg" alt="個別伴走サポート こんなお悩みありませんか - Pidam Gallery">
+    <img class="bg" src="images/company4.jpg?v=f8ded755" alt="個別伴走サポート こんなお悩みありませんか。お問い合わせは公式LINEへ。">
 <div class="layout-navigation"><a class="back-btn" href="support.html">← AI Supportへ戻る</a>
 <a class="back-btn to-top" href="#page-top">↑ このページの先頭へ</a></div>
   </div>
@@ -289,10 +310,10 @@ body {display:block;}
 <section class="mobile-panel" id="mobile-company-contact">
 <h2>お問い合わせ</h2>
 <p>AIをどこで使うと効果が出るか、お客様の業種や業務内容に合わせて一緒に考えます。まずは現状のお悩みをお聞かせください。</p>
-<div class="mobile-contact"><a class="mobile-qr" href="https://lin.ee/oNDXxpt" target="_blank" rel="noopener noreferrer" aria-label="公式LINEのQRコード・友だち追加"><span class="mobile-crop" style="--crop-ratio:0.999913;--crop-width:1396.648045%;--crop-x:-1095.530726%;--crop-y:-76.200000%"><img src="images/company4.jpg" alt="" ></span></a>
-<div><a class="mobile-line" href="https://lin.ee/oNDXxpt" target="_blank" rel="noopener noreferrer">公式LINEで相談する</a><a class="mobile-detail" href="mailto:soyopin@kcn.jp">soyopin@kcn.jp</a>
+<div class="mobile-contact"><a class="mobile-qr" href="https://lin.ee/oNDXxpt" target="_blank" rel="noopener noreferrer" aria-label="公式LINEのQRコード・友だち追加"><span class="mobile-crop" style="--crop-ratio:1;--crop-width:1391.304348%;--crop-x:-1153.623188%;--crop-y:-75.555556%"><img src="images/company4.jpg?v=f8ded755" alt=""></span></a>
+<div><a class="mobile-line" href="https://lin.ee/oNDXxpt" target="_blank" rel="noopener noreferrer">公式LINEで相談する</a>
 </div>
-</div><a class="mobile-detail" href="images/company4.jpg" data-guide-title="お問い合わせのご案内">元の案内画像を拡大して見る</a>
+</div><a class="mobile-detail" href="images/company4.jpg?v=f8ded755" data-guide-title="お問い合わせのご案内">元の案内画像を拡大して見る</a>
 </section>
 <footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
 </footer>

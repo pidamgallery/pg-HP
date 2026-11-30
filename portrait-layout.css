@@ -22,11 +22,15 @@
   body[data-portrait-layout] > :not(.site-portrait) {
     display: none !important;
   }
+  .site-portrait { display: grid; }
+}
+
+@media (orientation: portrait) and (max-width: 767px),
+       (orientation: portrait) and (max-width: 1100px) and (any-pointer: coarse) {
   .site-portrait, .site-portrait * {
     box-sizing: border-box;
   }
   .site-portrait {
-    display: grid;
     gap: 1rem;
     width: min(100%, 36rem);
     margin-inline: auto;
@@ -231,4 +235,41 @@
   }
   .mobile-menu span { color: #ddd7eb; font-size: .75rem; }
   .site-portrait [hidden] { display: none !important; }
+}
+
+@media (orientation: portrait) and (min-width: 768px) and (max-width: 1100px) and (any-pointer: coarse) {
+  html:has(body[data-portrait-layout="tablet"]),
+  body[data-portrait-layout="tablet"] {
+    display: block !important;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: auto !important;
+    min-block-size: 100svh;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    margin: 0;
+    padding: 0;
+    background: #0a0d1a;
+  }
+  body[data-portrait-layout="tablet"] {
+    background: radial-gradient(ellipse at 56% 10%, #18294a, #0a0d1a 65%);
+  }
+  body[data-portrait-layout="tablet"] > :not(.site-portrait) {
+    display: none !important;
+  }
+  body[data-portrait-layout="tablet"] > .mobile-support-home {
+    display: grid;
+    width: min(100%, 46rem);
+    height: min(100svh, 70rem);
+    margin-block: max(0px, calc((100svh - 70rem) / 2));
+    padding: clamp(.9rem, 2svh, 1.5rem) clamp(1.2rem, 4vw, 2rem);
+    gap: .75rem;
+  }
+  .mobile-support-home h1 { font-size: clamp(2.7rem, 5.5vw, 3.7rem); }
+  .mobile-support-home .mobile-back { min-height: 2.75rem; }
+  .mobile-support-home .mobile-hero { max-height: min(100%, 32rem); }
+  .mobile-support-home .mobile-menu { gap: .6rem; }
+  .mobile-support-home .mobile-menu a { min-height: clamp(3.4rem, 6.4svh, 4.5rem); font-size: 1.125rem; }
+  .mobile-support-home .mobile-menu span { font-size: .9rem; }
+  .mobile-support-home .mobile-qr { width: clamp(4rem, 8vw, 5rem); }
 }
