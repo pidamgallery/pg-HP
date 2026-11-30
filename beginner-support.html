@@ -27,6 +27,8 @@ body {display:block;}
 }
 </style>
 <link rel="stylesheet" href="portrait-layout.css">
+<link rel="stylesheet" href="guide-viewer.css">
+<script src="guide-viewer.js" defer></script>
 </head><body data-portrait-layout><main aria-label="はじめてのAIサポート"><section class="support-sheet"><img src="images/beginner-support-v2.png" alt="はじめてのAIサポート・個別サポートのご案内"><a class="back-btn" href="support.html">← AI Supportへ戻る</a></section></main>
 <main class="site-portrait">
 <header><a class="mobile-back" href="support.html">AI Supportへ戻る</a>
@@ -40,7 +42,7 @@ body {display:block;}
 <li>実際にAIを使いながら一緒に練習</li>
 <li>ChatGPT・Canva・AI画像生成など、ご希望に合わせて対応</li>
 <li>スマホだけでも参加できます</li>
-</ul><a class="mobile-detail" href="images/beginner-support-v2.png" target="_blank" rel="noopener noreferrer">元の案内画像を拡大して見る</a>
+</ul><a class="mobile-detail" href="images/beginner-support-v2.png" data-guide-title="はじめてのAIサポートのご案内">元の案内画像を拡大して見る</a>
 <div class="mobile-contact mobile-contact-text">
 <div><a class="mobile-line" href="https://lin.ee/oNDXxpt" target="_blank" rel="noopener noreferrer">公式LINEで相談する</a>
 </div>
@@ -48,5 +50,19 @@ body {display:block;}
 </section>
 <footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
 </footer>
+  <dialog class="guide-viewer" id="guide-viewer" aria-labelledby="guide-viewer-title">
+    <header class="guide-toolbar">
+      <h2 id="guide-viewer-title"></h2>
+      <form method="dialog"><button type="submit" class="guide-close" autofocus>閉じる</button></form>
+      <div class="guide-zoom" role="group" aria-label="画像の拡大・縮小">
+        <button type="button" data-guide-step="-1" aria-label="画像を縮小">−</button>
+        <output class="guide-level" aria-live="polite">150%</output>
+        <button type="button" data-guide-step="1" aria-label="画像を拡大">＋</button>
+      </div>
+    </header>
+    <div class="guide-image-window" tabindex="0" role="region" aria-label="案内画像。スクロールで移動できます">
+      <img class="guide-image" alt="">
+    </div>
+  </dialog>
 </main>
 </body></html>
