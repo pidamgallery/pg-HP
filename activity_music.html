@@ -66,8 +66,9 @@ body {display:block;}
  .screen > .page-wrapper { width: 100%; height: auto; min-height: 0; margin: 0; }
 }
 </style>
+<link rel="stylesheet" href="portrait-layout.css">
 </head>
-<body>
+<body data-portrait-layout>
 <section class="screen music-screen" aria-label="音楽・動画制作">
  <main class="page-wrapper" style="--ratio:1.92">
   <div class="music-artwork">
@@ -108,6 +109,44 @@ videoTrigger.addEventListener('click', (event) => {
  videoTrigger.hidden = true;
  videoFrame.focus();
  if (window.matchMedia('(max-width: 767px)').matches) videoFrame.scrollIntoView({ block: 'nearest' });
+});
+</script>
+
+<main class="site-portrait">
+<header><a class="mobile-back" href="activity.html">活動実績一覧に戻る</a>
+<h1>音楽・動画制作</h1>
+</header>
+<p>Sunoで制作したオリジナル楽曲に合わせて、AIで画像を生成し、動画を制作しています。</p>
+<section class="mobile-panel">
+<h2>一歩ずつ光へ</h2><a class="mobile-play" href="https://youtu.be/5c9rvlljQXw" aria-label="一歩ずつ光へを再生"><span class="mobile-crop" style="--crop-ratio:1.651064;--crop-width:206.185567%;--crop-x:-86.597938%;--crop-y:-11.000000%"><img src="images/music.jpg" alt="一歩ずつ光へ" ></span><span class="mobile-play-label">▶ 再生する</span></a><iframe class="mobile-video" hidden data-src="https://www.youtube.com/embed/5c9rvlljQXw?autoplay=1&amp;playsinline=1" title="一歩ずつ光へ ミュージックビデオ" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a class="mobile-detail" href="https://youtu.be/5c9rvlljQXw" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
+<p>人と比べて焦ったり、立ち止まったり。思うように進めない日もある。それでも、自分の歩幅でいい。不安を抱えたままでも、一歩ずつ前へ。</p>
+</section>
+<section class="mobile-panel">
+<h2>制作のご相談</h2>
+<p>個人事業主様・お店経営者様の活動紹介に必要な制作をサポートします。</p>
+<ul>
+<li>LP制作（商品・サービス紹介、集客用ページなど）</li>
+<li>オリジナル動くLINEスタンプ制作（ペット・キャラクターなど）</li>
+<li>画像生成サポート（SNS画像・サムネイル・チラシ・バナーなど）</li>
+<li>名刺制作サポート（名刺・ショップカードなど）</li>
+</ul>
+<div class="mobile-contact"><a class="mobile-qr" href="https://lin.ee/oNDXxpt" target="_blank" rel="noopener noreferrer" aria-label="公式LINEのQRコード・友だち追加"><span class="mobile-crop" style="--crop-ratio:1.000510;--crop-width:1360.544218%;--crop-x:-1008.979592%;--crop-y:-72.310000%"><img src="images/制作のご相談.jpg" alt="" ></span></a>
+<div><a class="mobile-line" href="https://lin.ee/oNDXxpt" target="_blank" rel="noopener noreferrer">公式LINEで相談する</a>
+</div>
+</div>
+</section>
+<footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
+</footer>
+</main>
+<script>
+document.querySelector('.mobile-play').addEventListener('click', event => {
+ if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+ event.preventDefault();
+ const frame = document.querySelector('.mobile-video');
+ frame.src = frame.dataset.src;
+ frame.hidden = false;
+ event.currentTarget.hidden = true;
+ frame.focus();
 });
 </script>
 </body>

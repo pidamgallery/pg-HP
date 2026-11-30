@@ -1,0 +1,234 @@
+.site-portrait {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 767px) {
+  html:has(body[data-portrait-layout]),
+  body[data-portrait-layout] {
+    display: block !important;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: auto !important;
+    min-block-size: 100svh;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    margin: 0;
+    padding: 0;
+    background: #0a0d1a;
+  }
+  body[data-portrait-layout] {
+    background: radial-gradient(ellipse at 56% 10%, #18294a, #0a0d1a 65%);
+  }
+  body[data-portrait-layout] > :not(.site-portrait) {
+    display: none !important;
+  }
+  .site-portrait, .site-portrait * {
+    box-sizing: border-box;
+  }
+  .site-portrait {
+    display: grid;
+    gap: 1rem;
+    width: min(100%, 36rem);
+    margin-inline: auto;
+    padding: 1rem clamp(.75rem, 4vw, 1.5rem);
+    color: #f5f1ff;
+    font: 1rem/1.6 system-ui, "Yu Gothic", sans-serif;
+    overflow-wrap: anywhere;
+  }
+  .site-portrait h1, .site-portrait h2, .site-portrait p,
+  .site-portrait figure, .site-portrait ul, .site-portrait ol {
+    margin: 0;
+  }
+  .site-portrait h1 {
+    margin-block: .7rem .15rem;
+    font-size: clamp(1.65rem, 7vw, 2.6rem);
+    line-height: 1.22;
+  }
+  .site-portrait h2 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+  .site-portrait a {
+    color: #f3dfaf;
+  }
+  .site-portrait a:focus-visible {
+    outline: 3px solid #e7cb85;
+    outline-offset: 3px;
+  }
+  .site-portrait footer {
+    padding-block: .15rem;
+    color: #c0bbcd;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .site-portrait footer small {
+    font-size: .75rem;
+  }
+  .mobile-back, .mobile-button, .mobile-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: .35rem .75rem;
+    border: 1px solid #907a50;
+    border-radius: .55rem;
+    background: #19233a;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 650;
+    font-size: .9375rem;
+  }
+  .mobile-back {
+    border-radius: 99px;
+    background: #0e1628;
+    font-size: .875rem;
+  }
+  .mobile-detail {
+    width: fit-content;
+    text-underline-offset: .2em;
+  }
+  .mobile-grid, .mobile-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem;
+    align-items: start;
+  }
+  .mobile-card, .site-portrait figure {
+    display: grid;
+    gap: .5rem;
+    padding: .55rem;
+    min-width: 0;
+    border: 1px solid #8d795277;
+    border-radius: .65rem;
+    background: #151f33;
+    text-align: center;
+  }
+  .mobile-card { text-decoration: none; }
+  .site-portrait figcaption {
+    color: #e1dbee;
+    font-size: .875rem;
+  }
+  .mobile-crop {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--crop-ratio);
+    overflow: hidden;
+    border-radius: .45rem;
+  }
+  .site-portrait .mobile-crop > img {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: var(--crop-x);
+    width: var(--crop-width);
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    transform: translateY(var(--crop-y));
+  }
+  .mobile-panel {
+    display: grid;
+    gap: .65rem;
+    padding: .9rem;
+    min-width: 0;
+    border: 1px solid #987f545e;
+    border-radius: .75rem;
+    background: #131d31;
+    scroll-margin-block-start: 1rem;
+  }
+  .mobile-panel :is(ol, ul) {
+    padding-inline-start: 1.4em;
+  }
+  .mobile-panel li + li { margin-block-start: .3rem; }
+  .mobile-meta {
+    color: #f1dcaa;
+    font-weight: 700;
+  }
+  .mobile-shop-grid { align-items: stretch; }
+  .mobile-shop-grid .mobile-panel { grid-template-rows: auto 1fr auto; padding: .7rem; }
+  .mobile-contact {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .65rem;
+    align-items: center;
+    padding: .4rem .55rem;
+    border: 1px solid #987f546e;
+    border-radius: .65rem;
+    background: #111a2d;
+  }
+  .mobile-contact-text { grid-template-columns: minmax(0, 1fr); }
+  .mobile-contact > div { display: grid; gap: .12rem; }
+  .mobile-qr { width: clamp(3.75rem, 17vw, 4.5rem); }
+  .mobile-qr .mobile-crop { border-radius: .2rem; }
+  .mobile-contact .mobile-line {
+    width: fit-content;
+    justify-content: start;
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .mobile-contact .mobile-detail { font-size: .875rem; }
+  .mobile-play { display: block; position: relative; }
+  .mobile-play-label {
+    position: absolute;
+    inset: auto auto .6rem .6rem;
+    border-radius: .4rem;
+    padding: .35rem .6rem;
+    color: #fff;
+    background: #141a2bcc;
+    font-weight: 700;
+  }
+  .mobile-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: .45rem;
+  }
+  .mobile-support-home {
+    grid-template-rows: auto minmax(5rem, 1fr) auto auto auto;
+    gap: clamp(.4rem, 1.15svh, .75rem);
+    height: min(100svh, calc(25rem + 67vw));
+    min-height: 28rem;
+    margin-block: max(0px, calc((100svh - 25rem - 67vw) / 2));
+    padding-block: clamp(.55rem, 1.4svh, .85rem);
+  }
+  .mobile-support-home h1 {
+    margin-block: .2rem;
+    text-align: center;
+    font: normal clamp(2rem, 8vw, 3rem)/1.08 Georgia, serif;
+    letter-spacing: .05em;
+  }
+  .mobile-support-home .mobile-back {
+    min-height: 2.4rem;
+  }
+  .mobile-hero {
+    display: grid;
+    align-content: center;
+    align-self: center;
+    max-height: 100%;
+    overflow: hidden;
+    border: 1px solid #987f5480;
+    border-radius: .75rem;
+  }
+  .mobile-menu { display: grid; gap: .35rem; }
+  .mobile-menu a {
+    display: grid;
+    align-content: center;
+    min-height: 2.75rem;
+    padding: .2rem .65rem;
+    border: 1px solid #907a50;
+    border-radius: .6rem;
+    background: #19233a;
+    color: #f5f1ff;
+    text-align: center;
+    text-decoration: none;
+    font-size: .9375rem;
+    line-height: 1.3;
+  }
+  .mobile-menu span { color: #ddd7eb; font-size: .75rem; }
+  .site-portrait [hidden] { display: none !important; }
+}

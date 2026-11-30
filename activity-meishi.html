@@ -131,8 +131,9 @@ body > .page-wrapper { position:relative; width:min(100%, calc((100svh - 0px) * 
 body > .page-wrapper > img { display:block; position:static; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
 }
 </style>
+<link rel="stylesheet" href="portrait-layout.css">
 </head>
-<body>
+<body data-portrait-layout>
 
   
 
@@ -148,5 +149,18 @@ body > .page-wrapper > img { display:block; position:static; width:100%; height:
  const facts=document.querySelector('.facts-footer');if(facts)document.documentElement.style.setProperty('--layout-facts',Math.ceil(facts.getBoundingClientRect().height)+'px');};
  const observer=new ResizeObserver(measure);observer.observe(nav);const facts=document.querySelector('.facts-footer');if(facts)observer.observe(facts);measure();})();
 </script>
+
+<main class="site-portrait">
+<header><a class="mobile-back" href="activity.html">活動実績一覧に戻る</a>
+<h1>名刺制作</h1>
+</header>
+<p>お客様のご希望をお聞きし、それぞれのイメージに合うオリジナル名刺を制作しました。</p>
+<figure><span class="mobile-crop" style="--crop-ratio:1.418323;--crop-width:436.681223%;--crop-x:-60.698690%;--crop-y:-28.000000%"><img src="images/名刺制作2.jpg" alt="Y様の名刺：やさしい上品な雰囲気" ></span><figcaption>Y様の名刺：やさしい上品な雰囲気</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:2.947425;--crop-width:217.864924%;--crop-x:-30.283224%;--crop-y:-65.500000%"><img src="images/名刺制作2.jpg" alt="K様の名刺：力強く幻想的な世界観" ></span><figcaption>K様の名刺：力強く幻想的な世界観</figcaption>
+</figure><a class="mobile-detail" href="images/名刺制作2.jpg" target="_blank" rel="noopener noreferrer">実績画像を拡大して見る</a>
+<footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
+</footer>
+</main>
 </body>
 </html>

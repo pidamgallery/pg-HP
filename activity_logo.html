@@ -140,8 +140,9 @@ body > .page-wrapper { position:relative; width:min(100%, calc((100svh - 0px) * 
 body > .page-wrapper > img { display:block; position:static; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
 }
 </style>
+<link rel="stylesheet" href="portrait-layout.css">
 </head>
-<body>
+<body data-portrait-layout>
 
   
 
@@ -157,5 +158,22 @@ body > .page-wrapper > img { display:block; position:static; width:100%; height:
  const facts=document.querySelector('.facts-footer');if(facts)document.documentElement.style.setProperty('--layout-facts',Math.ceil(facts.getBoundingClientRect().height)+'px');};
  const observer=new ResizeObserver(measure);observer.observe(nav);const facts=document.querySelector('.facts-footer');if(facts)observer.observe(facts);measure();})();
 </script>
+
+<main class="site-portrait">
+<header><a class="mobile-back" href="activity.html">活動実績一覧に戻る</a>
+<h1>ロゴ制作</h1>
+</header>
+<p>丸十トランスポート株式会社様</p>
+<div class="mobile-grid ">
+<figure><span class="mobile-crop" style="--crop-ratio:0.986148;--crop-width:378.787879%;--crop-x:-47.159091%;--crop-y:-38.100000%"><img src="images/Activity_logo.jpg" alt="ランサーズ当選作品" ></span><figcaption>ランサーズ当選作品</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:1.043016;--crop-width:408.163265%;--crop-x:-160.408163%;--crop-y:-44.400000%"><img src="images/Activity_logo.jpg" alt="参加賞作品" ></span><figcaption>参加賞作品</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:0.837486;--crop-width:436.681223%;--crop-x:-294.323144%;--crop-y:-37.600000%"><img src="images/Activity_logo.jpg" alt="刺繍用" ></span><figcaption>刺繍用</figcaption>
+</figure>
+</div>
+<footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
+</footer>
+</main>
 </body>
 </html>

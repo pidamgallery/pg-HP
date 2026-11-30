@@ -46,8 +46,9 @@ body {display:block;}
 .shop-sheet > img { display:block; position:static; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
 }
 </style>
+<link rel="stylesheet" href="portrait-layout.css">
 </head>
-<body>
+<body data-portrait-layout>
   <main class="shop-sheet" aria-label="作品販売 Shop">
     <img src="images/shop.jpg" width="1920" height="1000" alt="Shop。BOOTHでは幻想アート・神獣作品・音楽のデータ販売。メルカリでは現物作品の販売・新作掲載。">
     <nav class="layout-navigation" aria-label="ページ移動">
@@ -57,5 +58,23 @@ body {display:block;}
     <a class="shop-link btn-booth" href="https://pidam-gallery.booth.pm/" target="_blank" rel="noopener noreferrer" aria-label="BOOTHを見る（新しいタブで開く）"></a>
     <a class="shop-link btn-mercari" href="https://jp.mercari.com/user/profile/968855455" target="_blank" rel="noopener noreferrer" aria-label="メルカリを見る（新しいタブで開く）"></a>
   </main>
+
+<main class="site-portrait">
+<header><a class="mobile-back" href="index.html">トップページに戻る</a>
+<h1>Shop</h1>
+</header><span class="mobile-crop" style="--crop-ratio:0.937674;--crop-width:238.095238%;--crop-x:-135.714286%;--crop-y:-3.000000%"><img src="images/shop.jpg" alt="月と星空を見上げる人物の幻想アート" ></span>
+<div class="mobile-grid mobile-shop-grid">
+<section class="mobile-panel">
+<h2>BOOTH</h2>
+<p>幻想アート・神獣作品・音楽のデータ販売</p><a class="mobile-button" href="https://pidam-gallery.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTHを見る</a>
+</section>
+<section class="mobile-panel">
+<h2>メルカリ</h2>
+<p>現物作品の販売・新作掲載</p><a class="mobile-button" href="https://jp.mercari.com/user/profile/968855455" target="_blank" rel="noopener noreferrer">メルカリを見る</a>
+</section>
+</div><a class="mobile-detail" href="activity.html">活動実績一覧に戻る</a>
+<footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
+</footer>
+</main>
 </body>
 </html>

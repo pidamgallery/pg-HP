@@ -197,8 +197,9 @@ body {display:block;}
 #company-contact > .layout-navigation {position:absolute; left:1%; bottom:1%; width:auto; max-width:98%; padding:0; gap:8px;}
 }
 </style>
+<link rel="stylesheet" href="portrait-layout.css">
 </head>
-<body id="page-top">
+<body data-portrait-layout id="page-top">
 
   
 
@@ -243,6 +244,69 @@ body {display:block;}
  const measure=()=>{document.documentElement.style.setProperty('--layout-nav',Math.ceil(nav.getBoundingClientRect().height)+'px');
  const facts=document.querySelector('.facts-footer');if(facts)document.documentElement.style.setProperty('--layout-facts',Math.ceil(facts.getBoundingClientRect().height)+'px');};
  const observer=new ResizeObserver(measure);observer.observe(nav);const facts=document.querySelector('.facts-footer');if(facts)observer.observe(facts);measure();})();
+</script>
+
+<main class="site-portrait">
+<header><a class="mobile-back" href="support.html">AI Supportへ戻る</a>
+<h1>個別伴走サポート</h1>
+</header><span class="mobile-crop" style="--crop-ratio:0.819512;--crop-width:285.714286%;--crop-x:-182.857143%;--crop-y:-6.000000%"><img src="images/company.jpg" alt="事業のAI活用を一緒に検討する様子" ></span>
+<p>事業に合わせて、AIの導入から実装・運用まで一緒に進めます。</p>
+<nav class="mobile-actions" aria-label="個別伴走サポートのページ内リンク"><a class="mobile-button" href="#individual-support">詳しい内容を見る</a><a class="mobile-button" href="#company-contact">お問い合わせ</a>
+</nav>
+<section class="mobile-panel">
+<h2>ご相談からご提案まで</h2>
+<ol>
+<li>お困りごとのご相談（無料）</li>
+<li>現場のヒアリング（無料・訪問可能エリアのみ）</li>
+<li>お見積り・ご提案</li>
+<li>個別伴走サポート</li>
+</ol>
+</section>
+<section class="mobile-panel">
+<h2>導入から運用までのサポート</h2>
+<ol>
+<li>ヒアリング・現状分析</li>
+<li>ご提案・計画立案</li>
+<li>導入・運用サポート</li>
+<li>継続的な伴走支援</li>
+</ol><a class="mobile-detail" href="images/company2.jpg" target="_blank" rel="noopener noreferrer">元の案内画像を拡大して見る</a>
+</section>
+<section class="mobile-panel" id="mobile-individual-support">
+<h2>料金・サポート内容</h2>
+<p class="mobile-meta">月額 50,000円</p>
+<p>契約期間：3か月・6か月・12か月</p>
+<ul>
+<li>月1回60分（対面またはZoom）</li>
+<li>LINEでの質問・相談</li>
+<li>業務や課題の整理</li>
+<li>ChatGPT・Codexを使った仕組みづくり</li>
+<li>実際に使ってみて修正・改善</li>
+<li>運用まで継続サポート</li>
+</ul><a class="mobile-detail" href="images/company3.jpg" target="_blank" rel="noopener noreferrer">サポート詳細と比較表を拡大して見る</a>
+</section>
+<section class="mobile-panel" id="mobile-company-contact">
+<h2>お問い合わせ</h2>
+<p>AIをどこで使うと効果が出るか、お客様の業種や業務内容に合わせて一緒に考えます。まずは現状のお悩みをお聞かせください。</p>
+<div class="mobile-contact"><a class="mobile-qr" href="https://lin.ee/oNDXxpt" target="_blank" rel="noopener noreferrer" aria-label="公式LINEのQRコード・友だち追加"><span class="mobile-crop" style="--crop-ratio:0.999913;--crop-width:1396.648045%;--crop-x:-1095.530726%;--crop-y:-76.200000%"><img src="images/company4.jpg" alt="" ></span></a>
+<div><a class="mobile-line" href="https://lin.ee/oNDXxpt" target="_blank" rel="noopener noreferrer">公式LINEで相談する</a><a class="mobile-detail" href="mailto:soyopin@kcn.jp">soyopin@kcn.jp</a>
+</div>
+</div><a class="mobile-detail" href="images/company4.jpg" target="_blank" rel="noopener noreferrer">元の案内画像を拡大して見る</a>
+</section>
+<footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
+</footer>
+</main>
+<script>
+(() => {
+ const portrait = matchMedia('(orientation: portrait) and (max-width: 767px)');
+ const sections = {'#individual-support': 'mobile-individual-support', '#company-contact': 'mobile-company-contact'};
+ const showSection = () => {
+   const id = sections[location.hash];
+   if (portrait.matches && id) document.getElementById(id).scrollIntoView();
+ };
+ addEventListener('load', showSection);
+ addEventListener('hashchange', showSection);
+ portrait.addEventListener('change', showSection);
+})();
 </script>
 </body>
 </html>

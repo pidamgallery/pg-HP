@@ -130,8 +130,9 @@ body > .page-wrapper { position:relative; width:min(100%, calc((100svh - 0px) * 
 body > .page-wrapper > img { display:block; position:static; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
 }
 </style>
+<link rel="stylesheet" href="portrait-layout.css">
 </head>
-<body>
+<body data-portrait-layout>
   
   <div class="page-wrapper">
     <img class="bg" src="images/Activity.jpg" alt="活動実績 - Pidam Gallery">
@@ -152,5 +153,16 @@ body > .page-wrapper > img { display:block; position:static; width:100%; height:
  const facts=document.querySelector('.facts-footer');if(facts)document.documentElement.style.setProperty('--layout-facts',Math.ceil(facts.getBoundingClientRect().height)+'px');};
  const observer=new ResizeObserver(measure);observer.observe(nav);const facts=document.querySelector('.facts-footer');if(facts)observer.observe(facts);measure();})();
 </script>
+
+<main class="site-portrait">
+<header><a class="mobile-back" href="index.html">トップページに戻る</a>
+<h1>活動実績</h1>
+</header>
+<p>AIを活用した制作・サポートの実績をご覧いただけます。</p>
+<div class="mobile-grid "><a class="mobile-card" href="activity_logo.html"><span class="mobile-crop" style="--crop-ratio:1.290000;--crop-width:775.193798%;--crop-x:-43.410853%;--crop-y:-44.400000%"><img src="images/Activity.jpg" alt="" ></span><strong>ロゴ制作</strong></a><a class="mobile-card" href="activity_art.html"><span class="mobile-crop" style="--crop-ratio:1.290000;--crop-width:775.193798%;--crop-x:-158.914729%;--crop-y:-44.400000%"><img src="images/Activity.jpg" alt="" ></span><strong>AIアート</strong></a><a class="mobile-card" href="activity-meishi.html"><span class="mobile-crop" style="--crop-ratio:1.300000;--crop-width:769.230769%;--crop-x:-271.538462%;--crop-y:-44.400000%"><img src="images/Activity.jpg" alt="" ></span><strong>名刺制作</strong></a><a class="mobile-card" href="activity-festa.html"><span class="mobile-crop" style="--crop-ratio:1.310000;--crop-width:763.358779%;--crop-x:-382.442748%;--crop-y:-44.400000%"><img src="images/Activity.jpg" alt="" ></span><strong>フェスタ出店</strong></a><a class="mobile-card" href="activity_music.html"><span class="mobile-crop" style="--crop-ratio:1.350000;--crop-width:740.740741%;--crop-x:-480.740741%;--crop-y:-44.400000%"><img src="images/Activity.jpg" alt="" ></span><strong>音楽・動画制作</strong></a><a class="mobile-card" href="shop.html"><span class="mobile-crop" style="--crop-ratio:1.380000;--crop-width:724.637681%;--crop-x:-576.086957%;--crop-y:-44.400000%"><img src="images/Activity.jpg" alt="" ></span><strong>作品販売</strong></a>
+</div>
+<footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
+</footer>
+</main>
 </body>
 </html>

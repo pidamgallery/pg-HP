@@ -131,8 +131,9 @@ body > .page-wrapper { position:relative; width:min(100%, calc((100svh - 0px) * 
 body > .page-wrapper > img { display:block; position:static; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
 }
 </style>
+<link rel="stylesheet" href="portrait-layout.css">
 </head>
-<body>
+<body data-portrait-layout>
 
   
 
@@ -148,5 +149,22 @@ body > .page-wrapper > img { display:block; position:static; width:100%; height:
  const facts=document.querySelector('.facts-footer');if(facts)document.documentElement.style.setProperty('--layout-facts',Math.ceil(facts.getBoundingClientRect().height)+'px');};
  const observer=new ResizeObserver(measure);observer.observe(nav);const facts=document.querySelector('.facts-footer');if(facts)observer.observe(facts);measure();})();
 </script>
+
+<main class="site-portrait">
+<header><a class="mobile-back" href="activity.html">活動実績一覧に戻る</a>
+<h1>フェスタ出店</h1>
+</header>
+<p>てんだいフェスタ（奈良県天理市）<br>2026年5月16日（土）・天理駅前広場コフフン</p>
+<div class="mobile-grid ">
+<figure><span class="mobile-crop" style="--crop-ratio:1.409280;--crop-width:272.479564%;--crop-x:-24.250681%;--crop-y:-42.300000%"><img src="images/フェスタ.jpg" alt="出店ブース" ></span><figcaption>出店ブース</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:1.257345;--crop-width:337.837838%;--crop-x:-132.770270%;--crop-y:-19.500000%"><img src="images/フェスタ.jpg" alt="会場での制作・展示" ></span><figcaption>会場での制作・展示</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:0.700062;--crop-width:421.940928%;--crop-x:-290.295359%;--crop-y:-30.500000%"><img src="images/フェスタ.jpg" alt="展示の様子" ></span><figcaption>展示の様子</figcaption>
+</figure>
+</div>
+<footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
+</footer>
+</main>
 </body>
 </html>

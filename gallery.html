@@ -129,8 +129,9 @@ body > .page-wrapper { position:relative; width:min(100%, calc((100svh - 0px) * 
 body > .page-wrapper > img { display:block; position:static; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
 }
 </style>
+<link rel="stylesheet" href="portrait-layout.css">
 </head>
-<body>
+<body data-portrait-layout>
   
   <div class="page-wrapper">
     <img class="bg" src="images/art.jpg" alt="AI Art - Pidam Gallery">
@@ -150,5 +151,28 @@ body > .page-wrapper > img { display:block; position:static; width:100%; height:
  const facts=document.querySelector('.facts-footer');if(facts)document.documentElement.style.setProperty('--layout-facts',Math.ceil(facts.getBoundingClientRect().height)+'px');};
  const observer=new ResizeObserver(measure);observer.observe(nav);const facts=document.querySelector('.facts-footer');if(facts)observer.observe(facts);measure();})();
 </script>
+
+<main class="site-portrait">
+<header><a class="mobile-back" href="index.html">トップページに戻る</a>
+<h1>AI Art</h1>
+</header>
+<p>龍、神獣、幻想世界をテーマにしたオリジナルアート。守護・癒し・神秘性を大切に、一枚ずつ制作しています。</p>
+<div class="mobile-grid ">
+<figure><span class="mobile-crop" style="--crop-ratio:0.759734;--crop-width:666.666667%;--crop-x:-235.000000%;--crop-y:-13.500000%"><img src="images/art.jpg" alt="神狼" ></span><figcaption>神狼</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:0.729345;--crop-width:694.444444%;--crop-x:-389.583333%;--crop-y:-13.500000%"><img src="images/art.jpg" alt="炎舞朱雀" ></span><figcaption>炎舞朱雀</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:0.747999;--crop-width:684.931507%;--crop-x:-532.191781%;--crop-y:-13.400000%"><img src="images/art.jpg" alt="月夜九尾狐" ></span><figcaption>月夜九尾狐</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:0.756392;--crop-width:680.272109%;--crop-x:-240.136054%;--crop-y:-54.250000%"><img src="images/art.jpg" alt="白蛇守護" ></span><figcaption>白蛇守護</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:0.740741;--crop-width:689.655172%;--crop-x:-386.896552%;--crop-y:-54.000000%"><img src="images/art.jpg" alt="嵐のスサノオ" ></span><figcaption>嵐のスサノオ</figcaption>
+</figure>
+<figure><span class="mobile-crop" style="--crop-ratio:0.745849;--crop-width:684.931507%;--crop-x:-532.191781%;--crop-y:-54.000000%"><img src="images/art.jpg" alt="黄金龍" ></span><figcaption>黄金龍</figcaption>
+</figure>
+</div><a class="mobile-button" href="https://pidamgallery.github.io/pg-lp" target="_blank" rel="noopener noreferrer">無料の守護神獣診断を見る</a>
+<footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small>
+</footer>
+</main>
 </body>
 </html>
