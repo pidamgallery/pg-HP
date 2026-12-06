@@ -84,7 +84,21 @@
     .steps { display: grid; gap: .35rem; list-style: none; margin: 0; padding: 0; }
     .steps li { display: flex; align-items: baseline; gap: .55rem; }
     .steps strong { flex: none; color: var(--wine); }
-    .buttons { display: grid; gap: .65rem; }
+    .buttons { display: grid; align-items: start; gap: .65rem; }
+    .line-actions { display: grid; gap: .15rem; }
+    .return-link {
+      justify-self: center;
+      display: grid;
+      place-items: center;
+      min-height: 2.75rem;
+      padding-inline: .5rem;
+      color: #665456;
+      font-size: .875rem;
+      text-align: center;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    .return-link:hover { color: var(--wine); }
     .action {
       display: flex;
       align-items: center;
@@ -177,7 +191,10 @@
         </ol>
         <div class="buttons">
           <button class="action" id="copy" type="button" disabled>入力内容をコピー</button>
-          <a class="action action--line" href="https://lin.ee/TfLrO2C" aria-describedby="line-friend-note">公式LINEを開く</a>
+          <div class="line-actions">
+            <a class="action action--line" href="https://lin.ee/TfLrO2C" aria-describedby="line-friend-note">公式LINEを開く</a>
+            <a class="return-link" id="contact-return" href="./">← ホームページに戻る</a>
+          </div>
         </div>
         <p id="line-friend-note">まだ友だち登録されていない方は、友だち追加をお願いします。</p>
         <p id="status" class="status" role="status"></p>
@@ -189,6 +206,22 @@
     </form>
   </main>
   <script>
+    const returnLink = document.querySelector("#contact-return");
+    const returnPages = [
+      { source: "portfolio", path: "/pg-portfolio/", label: "ポートフォリオに戻る" },
+      { source: "art-lp", path: "/pg-lp/", label: "前のページに戻る" },
+    ];
+    const source = new URLSearchParams(window.location.search).get("from");
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    const returnPage = returnPages.find((page) => page.source === source) ??
+      (referrer?.origin === window.location.origin && returnPages.find((page) =>
+        referrer.pathname === page.path || referrer.pathname === page.path + "index.html"));
+
+    if (returnPage) {
+      returnLink.href = returnPage.path + "#contact";
+      returnLink.textContent = "← " + returnPage.label;
+    }
+
     const form = document.querySelector("#contact");
     const customerName = document.querySelector("#customer-name");
     const copy = document.querySelector("#copy");
