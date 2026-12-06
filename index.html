@@ -81,6 +81,21 @@ body {display:block;}
 .page-wrapper > img { display:block; position:static; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; }
 }
 </style>
+<style id="tablet-landscape-home">
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1500px)
+    and (min-height: 600px) and (max-aspect-ratio: 1914/1000) and (any-pointer: coarse) {
+  .page-wrapper {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* Keep the artwork and menu aligned while extending the frame to the viewport. */
+  .hero-canvas { height: 108%; }
+  .hero-canvas img.bg { height: 100%; object-fit: fill; }
+}
+</style>
+
 <style id="portrait-home-layout">
 .portrait-home { display: none; }
 @media (orientation: portrait) and (max-width: 599px),
