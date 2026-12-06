@@ -1,0 +1,28 @@
+.line-menu-float:not([hidden]) {
+  position: fixed;
+  z-index: 100;
+  inset-inline-start: max(12px, env(safe-area-inset-left, 0px));
+  inset-block-end: var(--line-menu-return-bottom, max(12px, env(safe-area-inset-bottom, 0px)));
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #e5f2e7;
+  border-radius: 999px;
+  background: #13452d;
+  color: #fff;
+  box-shadow: 0 2px 8px #0003;
+  font: 600 13px/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.line-menu-float:hover { text-decoration: underline; }
+.line-menu-float:focus-visible { outline: 2px solid #2d7d56; outline-offset: 3px; }
+
+.layout-navigation .back-btn.line-menu-link {
+  min-height: 44px;
+  padding-inline: 12px;
+  font-size: 13px;
+}
