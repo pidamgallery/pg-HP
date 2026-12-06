@@ -209,6 +209,7 @@
     const returnLink = document.querySelector("#contact-return");
     const returnPages = [
       { source: "portfolio", path: "/pg-portfolio/", label: "ポートフォリオに戻る" },
+      { source: "portfolio-line", path: "/pg-portfolio/", search: "?from=line", label: "ポートフォリオに戻る" },
       { source: "art-lp", path: "/pg-lp/", label: "前のページに戻る" },
     ];
     const source = new URLSearchParams(window.location.search).get("from");
@@ -218,7 +219,7 @@
         referrer.pathname === page.path || referrer.pathname === page.path + "index.html"));
 
     if (returnPage) {
-      returnLink.href = returnPage.path + "#contact";
+      returnLink.href = returnPage.path + (returnPage.search ?? "") + "#contact";
       returnLink.textContent = "← " + returnPage.label;
     }
 
