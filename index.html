@@ -20,7 +20,7 @@ body {
 }
 /* The original file includes a 6px left capture edge and surplus top sky.
    Reframe those edges to match the approved lower-scrolled reference.
-   The wolf, moon, title, six buttons and copyright remain inside the frame. */
+   The wolf, moon, title, menu and copyright remain inside the frame. */
 .page-wrapper {
  position: relative; width: min(100%, calc(100vh * 1914 / 1000));
  width: min(100%, calc(100dvh * 1914 / 1000));
@@ -33,17 +33,35 @@ body {
  aspect-ratio: 1920 / 1080; left: calc(-100% * 6 / 1914); top: -8%;
 }
 .hero-canvas img.bg { display: block; width: 100%; height: auto; margin: 0; }
-.overlay { position: absolute; inset: 0; }
-.btn-link { position: absolute; display: block; cursor: pointer; border-radius: 9999px; }
-a.btn-link:hover { background: rgba(255,255,255,0.08); }
-a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.btn-gallery { left: 8.59375%; top: 49.53704%; width: 25.9375%; height: 7.96296%; }
-.btn-support { left: 8.59375%; top: 62.68519%; width: 25.9375%; height: 7.77778%; }
-.btn-about { left: 8.59375%; top: 75.83333%; width: 25.9375%; height: 7.77778%; }
-.btn-web, .btn-design, .btn-shop { left: 35.78125%; width: 25.9375%; height: 7.77778%; cursor: default; }
-.btn-web { top: 49.53704%; height: 7.96296%; cursor: pointer; }
-.btn-design { top: 62.68519%; cursor: pointer; }
-.btn-shop { top: 75.83333%; cursor: pointer; }
+/* The original image has six buttons baked in. Cover only the old menu area. */
+.hero-canvas { container-type: inline-size; }
+.hero-menu {
+ position: absolute;
+ inset: 46% 37.35% 13% 7.85%;
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ grid-auto-rows: 1fr;
+ gap: clamp(4px, .65cqw, 14px);
+ padding: clamp(5px, .75cqw, 16px);
+ border-radius: 12px;
+ background: #101322;
+}
+.hero-menu a {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding-inline: 4px;
+ border: 1px solid #9f9bbd;
+ border-radius: 999px;
+ background: #171c32;
+ color: #f7f2fc;
+ font: 650 clamp(11px, 1.55cqw, 28px)/1.2 system-ui, sans-serif;
+ text-align: center;
+ text-decoration: none;
+ overflow-wrap: anywhere;
+}
+.hero-menu a:hover, .hero-menu a:active { background: #292c49; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 /* Narrow or short windows keep their width; scrolling is allowed if needed.
    Browser zoom is unrestricted and no artwork text is truncated. */
 @media (max-width: 767px), (max-height: 560px) {
@@ -93,7 +111,7 @@ body {display:block;}
     border-radius: 12px;
     background: #151832;
   }
-  .portrait-home nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 16px; }
+  .portrait-home nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; margin-block: 16px; }
   .portrait-home nav a {
     display: flex;
     align-items: center;
@@ -106,22 +124,12 @@ body {display:block;}
     color: inherit;
     font-weight: 650;
     text-align: center;
+    overflow-wrap: anywhere;
     text-decoration: none;
   }
   .portrait-home nav a:active { background: #292c49; }
   .portrait-home footer { color: #bbb4ce; text-align: center; }
   .portrait-home small { font-size: .8125rem; }
-}
-@media (orientation: portrait) and (min-width: 600px) and (max-width: 1100px) and (any-pointer: coarse) {
-  .portrait-home { max-width: 760px; }
-  .portrait-home .moon-art {
-    /* Reserve space for the heading and all three rows under browser chrome. */
-    width: min(80%, calc((100vh - 22.5rem) * 720 / 730));
-    width: min(80%, calc((100svh - 22.5rem) * 720 / 730));
-    margin-inline: auto;
-  }
-  .portrait-home nav { gap: 14px; margin-block: 20px; }
-  .portrait-home nav a { min-height: 58px; font-size: 1.125rem; }
 }
 </style>
 </head>
@@ -132,14 +140,16 @@ body {display:block;}
     <!-- Preserve the original artwork, baked-in text, and aspect ratio without editing. -->
     <img class="bg" src="images/index.jpg" width="1920" height="1080" fetchpriority="high" alt="Pidam Gallery — AI × Art × Support。満月と星空の下にたたずむ狼。">
 
-    <div class="overlay">
-      <a class="btn-link btn-gallery" href="gallery.html" aria-label="作品を見る"></a>
-      <a class="btn-link btn-support" href="support.html" aria-label="AI講座・サポート"></a>
-      <a class="btn-link btn-about"   href="activity.html" aria-label="活動実績を見る"></a>
-      <a class="btn-link btn-web" href="lp-sample.html" aria-label="HP・LP制作"></a>
-      <a class="btn-link btn-design" href="design.html" aria-label="デザイン制作"></a>
-      <a class="btn-link btn-shop" href="shop.html" aria-label="ショップを見る"></a>
-    </div>
+    <nav class="hero-menu" aria-label="Pidam Galleryのメニュー">
+      <a href="lp-sample.html">HP・LP制作</a>
+      <a href="https://pidamgallery.github.io/pet-sticker-lp/">動くLINEスタンプ制作</a>
+      <a href="support.html">AI講座・サポート</a>
+      <a href="design.html">デザイン制作</a>
+      <a href="gallery.html">作品を見る</a>
+      <a href="activity.html">活動実績を見る</a>
+      <a href="shop.html">ショップを見る</a>
+      <a href="https://pidamgallery.github.io/pg-HP/contact.html">お問い合わせ</a>
+    </nav>
       </div>
   </header>
 
@@ -152,12 +162,14 @@ body {display:block;}
       <image href="images/index.jpg" width="1920" height="1080"/>
     </svg>
     <nav aria-label="Pidam Galleryのメニュー">
-      <a href="gallery.html">作品を見る</a>
       <a href="lp-sample.html">HP・LP制作</a>
+      <a href="https://pidamgallery.github.io/pet-sticker-lp/">動くLINEスタンプ制作</a>
       <a href="support.html">AI講座・サポート</a>
       <a href="design.html">デザイン制作</a>
+      <a href="gallery.html">作品を見る</a>
       <a href="activity.html">活動実績を見る</a>
       <a href="shop.html">ショップを見る</a>
+      <a href="https://pidamgallery.github.io/pg-HP/contact.html">お問い合わせ</a>
     </nav>
     <footer><small>© 2026 Pidam Gallery. All Rights Reserved.</small></footer>
   </main>
