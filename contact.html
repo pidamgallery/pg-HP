@@ -81,6 +81,9 @@
     .choice input { width: 1.15rem; height: 1.15rem; flex: none; margin: 0; accent-color: var(--wine); }
     :focus-visible { outline: 3px solid #8a3d53; outline-offset: 3px; }
     .actions { background: #f1eae0; }
+    .steps { display: grid; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+    .steps li { display: flex; align-items: baseline; gap: .55rem; }
+    .steps strong { flex: none; color: var(--wine); }
     .buttons { display: grid; gap: .65rem; }
     .action {
       display: flex;
@@ -98,8 +101,8 @@
     button.action { color: #fff; background: var(--wine); }
     button.action:hover { background: #571c30; }
     button.action:disabled { opacity: .7; cursor: wait; }
-    a.action { color: #67273b; border-color: #a88b5e; background: #fbf5e9; }
-    a.action:hover { background: #f1e5cf; }
+    .action--line { color: #073a20; background: #06c755; }
+    .action--line:hover { background: #08b950; }
     .status:not(:empty) {
       border-radius: .6rem;
       padding: .75rem;
@@ -167,11 +170,16 @@
         </label>
       </div>
       <div class="panel actions">
-        <p>入力内容をコピーし、Pidam Galleryの公式LINEトークに貼り付けて送信してください。</p>
+        <ol class="steps" role="list" aria-label="お問い合わせの送信手順">
+          <li><strong>STEP 1</strong><span>お問い合わせ内容をコピーする</span></li>
+          <li><strong>STEP 2</strong><span>公式LINEを開く</span></li>
+          <li><strong>STEP 3</strong><span>トーク画面に貼り付けて送信する</span></li>
+        </ol>
         <div class="buttons">
           <button class="action" id="copy" type="button" disabled>入力内容をコピー</button>
-          <a class="action" href="https://line.me/R/oaMessage/%40460jqljz">公式LINEのトークに戻る</a>
+          <a class="action action--line" href="https://lin.ee/TfLrO2C" aria-describedby="line-friend-note">公式LINEを開く</a>
         </div>
+        <p id="line-friend-note">まだ友だち登録されていない方は、友だち追加をお願いします。</p>
         <p id="status" class="status" role="status"></p>
         <label class="field" id="manual" hidden>
           <span>コピーするお問い合わせ文</span>
@@ -255,7 +263,7 @@
           if (document.activeElement === copyText) copy.focus();
           clearResult();
           status.dataset.kind = "success";
-          status.textContent = "コピーしました。公式LINEのトークに貼り付けて送信してください。";
+          status.textContent = "コピーしました。「公式LINEを開く」を押し、トーク画面に貼り付けて送信してください。";
         } else {
           status.dataset.kind = "manual";
           status.textContent = "自動でコピーできませんでした。下の文章を長押ししてコピーしてください。";
