@@ -61,6 +61,8 @@
       border-radius: .6rem;
       font-weight: 400;
     }
+    #shop-field { margin-top: 1rem; }
+    #sticker-referral-panel select { min-width: 0; font: inherit; font-weight: 400; }
     textarea { resize: vertical; }
     fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
     legend { padding: 0; margin-bottom: .75rem; font-weight: 700; }
@@ -159,13 +161,34 @@
           <legend><span class="label-row">お問い合わせの種類 <span class="hint">複数選択可</span></span></legend>
           <div class="choices">
             <label class="choice"><input type="checkbox" name="type" value="ホームページ・LP制作">ホームページ・LP制作</label>
-            <label class="choice"><input type="checkbox" name="type" value="オリジナル動くLINEスタンプ">オリジナル動くLINEスタンプ</label>
+            <label class="choice"><input type="checkbox" id="moving-stickers" name="type" value="オリジナル動くLINEスタンプ">オリジナル動くLINEスタンプ</label>
             <label class="choice"><input type="checkbox" name="type" value="ロゴ制作">ロゴ制作</label>
             <label class="choice"><input type="checkbox" name="type" value="AIアート・画像制作">AIアート・画像制作</label>
             <label class="choice"><input type="checkbox" name="type" value="AI活用サポート">AI活用サポート</label>
             <label class="choice"><input type="checkbox" name="type" value="その他">その他</label>
           </div>
         </fieldset>
+      </div>
+      <div class="panel" id="sticker-referral-panel" hidden>
+        <label class="field">
+          <span class="label-row">動くLINEスタンプをどこで知りましたか？ <span class="hint required" aria-hidden="true">必須</span></span>
+          <select class="text-field" id="sticker-referral" name="stickerReferral" disabled>
+            <option value="">選択してください</option>
+            <option>お店・施設からの紹介</option>
+            <option>友人・知人からの紹介</option>
+            <option>SNS</option>
+            <option>ホームページ</option>
+            <option>その他</option>
+          </select>
+        </label>
+        <label class="field" id="shop-field" hidden>
+          <span class="label-row">ご紹介いただいたお店・施設名 <span class="hint required" aria-hidden="true">必須</span></span>
+          <select class="text-field" id="referral-shop" name="referralShop" disabled>
+            <option value="">お店・施設を選んでください</option>
+            <option>わんわんカットぱぴぃ</option>
+            <option>K,c hair -KINTARO-</option>
+          </select>
+        </label>
       </div>
       <div class="panel">
         <fieldset>
@@ -227,6 +250,31 @@
 
     const form = document.querySelector("#contact");
     const customerName = document.querySelector("#customer-name");
+    const movingStickers = document.querySelector("#moving-stickers");
+    const referralPanel = document.querySelector("#sticker-referral-panel");
+    const referral = document.querySelector("#sticker-referral");
+
+    const shopField = document.querySelector("#shop-field");
+    const shop = document.querySelector("#referral-shop");
+
+    function updateReferralField() {
+      const applicable = movingStickers.checked;
+      referralPanel.hidden = !applicable;
+      referral.disabled = !applicable;
+      referral.required = applicable;
+      if (!applicable) referral.value = "";
+
+      const needsShop = applicable && referral.value === "お店・施設からの紹介";
+      shopField.hidden = !needsShop;
+      shop.disabled = !needsShop;
+      shop.required = needsShop;
+      if (!needsShop) shop.value = "";
+    }
+
+    referral.addEventListener("change", updateReferralField);
+    movingStickers.addEventListener("change", updateReferralField);
+    window.addEventListener("pageshow", updateReferralField);
+    updateReferralField();
     const copy = document.querySelector("#copy");
     const status = document.querySelector("#status");
     const manual = document.querySelector("#manual");
@@ -255,6 +303,8 @@
         ["お名前", data.get("customerName").trim()],
         ["店舗名・会社名", data.get("organization").trim()],
         ["お問い合わせの種類", data.getAll("type").join("、")],
+        ["動くLINEスタンプの紹介元", data.get("stickerReferral")],
+        ["ご紹介いただいたお店・施設名", data.get("referralShop")],
         ["ご希望", data.getAll("request").join("、")],
         ["お問い合わせ内容", data.get("details").trim()]
       ];
@@ -284,7 +334,8 @@
     copy.addEventListener("click", async () => {
       clearResult();
       customerName.setCustomValidity(customerName.value.trim() ? "" : "お名前を入力してください。");
-      if (!customerName.reportValidity()) return;
+      updateReferralField();
+      if (!customerName.reportValidity() || !referral.reportValidity() || !shop.reportValidity()) return;
 
       const revision = formRevision;
       copy.disabled = true;
