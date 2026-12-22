@@ -1,0 +1,47 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>フレーズ選択シート｜Pidam Gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f3;color:#203a3b;font:16px/1.65 "Yu Gothic",Meiryo,sans-serif}main{width:min(960px,94%);margin:auto;padding:24px 0 110px}header{display:flex;align-items:center;justify-content:space-between;color:#326761}b.brand{font:italic bold 24px Georgia}h1{font-size:clamp(22px,4vw,32px);margin:18px 0 8px}p{margin:6px 0 14px}aside{border-left:4px solid #cf925a;background:#fff2df;padding:12px 16px;border-radius:6px;font-size:14px}
+button,select,input,textarea{font:inherit;accent-color:var(--c,#23635d)}button,select{cursor:pointer;border:1px solid #bdd0cc;background:white;border-radius:10px;padding:8px 12px;color:inherit;font-weight:bold}
+.grid{display:grid;grid-template-columns:40px repeat(3,1fr);gap:3px;margin-top:10px}.n,.head{display:grid;place-items:center;font-weight:bold}.n{background:#e5ece9;color:#46615e}.a{--c:#306961;--p:#e4f3ed}.b{--c:#225ea2;--p:#e4efff}.c{--c:#984961;--p:#fce8ef}.head{background:var(--c,#31474d);color:white;padding:9px;border-radius:8px 8px 0 0;position:sticky;top:0;z-index:1}
+label{display:flex;align-items:center;gap:9px;padding:10px;background:white;border:1px solid #dce4e1;cursor:pointer;border-radius:5px;min-height:46px}label:has(:checked){background:var(--p);border-color:var(--c);color:var(--c);font-weight:bold}input[type=checkbox]{width:21px;height:21px;flex:none;margin:0}i{display:none}footer{position:fixed;bottom:0;left:0;width:100%;background:#fff;box-shadow:0 -2px 15px #1232;padding:10px 3% calc(10px + env(safe-area-inset-bottom));z-index:2}footer div{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between}small{display:block;font-size:12px}#copy{background:#196357;color:white;border:none;padding:12px 16px}#copy:disabled{background:#dae4e1;color:#506360}textarea{width:100%;height:200px;padding:12px;border-radius:10px;border:1px solid #acc6bf}#changes input{width:100%;border:1px solid #bdd0cc;padding:9px;border-radius:8px;margin-bottom:8px}details{margin:18px 0}summary{cursor:pointer;font-weight:bold}#msg{color:#195746;font-weight:bold}#msg:empty{display:none}
+@media(max-width:760px){.grid{grid-template-columns:32px 1fr;gap:2px}.head{display:none}.n{grid-row:span 3;border-radius:6px;margin-bottom:8px}i{display:inline;font: bold 13px sans-serif;color:var(--c);background:var(--p);padding:4px 7px;border-radius:5px}.c{margin-bottom:8px}label{padding:8px 10px}#copy{font-size:14px}header{font-size:13px}b.brand{font-size:20px}}
+@page{size:A4 portrait;margin:10mm}
+@media print{body{background:white;font-size:10pt;color:#111}main{width:100%;padding:0}footer,details,#preview,header button,.screen,aside{display:none}h1{font-size:17pt;margin:2mm 0}p{margin:1mm 0}.grid{grid-template-columns:8mm repeat(3,1fr);gap:0}.head,.n,label{min-height:0;height:8.3mm;border:.3pt solid #aababb;border-radius:0;padding:1mm;display:flex;align-items:center;margin:0}.head,.n{position:static;justify-content:center;color:#111;background:white;grid-row:auto}i{display:none}input[type=checkbox]{width:4mm;height:4mm}select{padding:0}b.brand{font-size:15pt}}
+</style><main><header><b class="brand">Pidam Gallery</b><button onclick="print()">印刷する</button></header>
+<h1>動くLINEスタンプ｜フレーズ選択</h1>
+<aside><b>お写真は、公式LINEのトークへ</b><br>お顔がはっきり写った明るいお写真をお送りください。全身や別の角度のお写真もあれば、ぜひ一緒にお願いします。</aside>
+<p><b>ご注文のセット　</b><select id="plan" aria-label="個数"><option value="16">16個セット</option><option value="24">24個セット</option></select></p>
+<p>26種類から、使いたい言葉の左にチェックを入れてください。番号ごとに A（人）・B（犬）・C（猫）を自由に組み合わせられます。<br>例　① A おはよう　② B こんにちワン　③ C こんばんはニャ</p>
+<p class="screen">同じ番号で別の言葉を選ぶと切り替わります。もう一度押すと解除できます。</p>
+<div class="grid" id="list"><div class="head">No.</div><div class="head a">A　人</div><div class="head b">B　犬</div><div class="head c">C　猫</div></div>
+<details id="opts"><summary>言葉を変更する場合（1フレーズ＋300円）</summary>変更したい番号にだけ、新しい言葉をご入力ください。<div id="changes"></div></details>
+<section id="preview"><b>LINEに貼り付ける内容</b><p>コピーしたら公式LINEのトークに戻り、入力欄を長押しして「貼り付け」を選び、送信してください。</p><textarea readonly aria-label="返信内容" id="out"></textarea></section>
+<footer><div><span><strong id="count"></strong><small id="remain"></small></span><button id="copy" disabled>選んだ内容をコピー</button></div><div id="msg" role="status"></div></footer></main>
+<script>
+const phrases=[["おはよう","おはよーワン","おはよーニャ"],["こんにちは","こんにちワン","こんにちはニャ"],["こんばんは","こんばんワン","こんばんはニャ"],["ありがとう","ありがとワン","ありがとニャ"],["ごめんね","ごめんワン","ごめんニャ"],["いってきます","いってくるワン","いってくるニャ"],["いってらっしゃい","いってら〜ワン","いってら〜ニャ"],["ただいま","ただいまワン","ただいまニャ"],["おかえり","おかえりワン","おかえりニャ"],["おつかれさま","おつかれワン","おつかれニャ"],["OK〜","OKワン","OKニャ"],["うれしい","うれしいワン","うれしいニャ"],["大丈夫？","大丈夫ワン？","大丈夫ニャ？"],["無理しないでね","無理するなワン","無理するなニャ"],["がんばって！","がんばってワン","がんばってニャ"],["がんばるね","がんばるワン","がんばるニャ"],["お願いします","お願いするワン","お願いするニャ"],["よろしくね","よろしくワン","よろしくニャ"],["ちょっと待ってね","ちょっと待ってワン","ちょっと待ってニャ"],["気をつけてね","気をつけてワン","気をつけてニャ"],["おめでとう","おめでとワン","おめでとニャ"],["すごくいいね！","めっちゃいいワン！","めっちゃいいニャ！"],["楽しみ！","楽しみワン！","楽しみニャ！"],["またね","またワン","またニャ"],["だいすき","だいすきワン","だいすきニャ"],["おやすみ","おやすみワン","おやすみニャ"]], $=s=>document.getElementById(s), picks=new Map(), custom=new Map(), letters='ABC';
+phrases.forEach((row,i)=>{
+$('list').insertAdjacentHTML('beforeend','<div class="n">'+(i+1)+'</div>');
+row.forEach((word,j)=>{
+let label=document.createElement('label');label.className=letters[j].toLowerCase();
+label.innerHTML='<input type="checkbox" aria-label="'+(i+1)+letters[j]+' '+word+'"><i>'+letters[j]+' '+ '人犬猫'[j]+'</i>'+word;
+let box=label.firstChild;box.onchange=()=>{
+let prior=picks.get(i);
+if(box.checked){
+if(!prior&&picks.size>=+$('plan').value){box.checked=false;$('msg').textContent='先にどれか1つチェックを外してください。';return}
+if(prior)prior.box.checked=false;picks.set(i,{box,j})
+}else picks.delete(i);render()
+};$('list').append(label)
+})});
+function render(){
+$('msg').textContent='';let max=+$('plan').value,n=picks.size,d=max-n,lines=['【動くLINEスタンプ】'+max+'個セット'],extra=0;
+$('changes').replaceChildren();if(!n)$('changes').textContent='先にフレーズを選んでください。';
+for(let [i,{j}] of [...picks].sort((a,b)=>a[0]-b[0])){
+let s=(i+1)+letters[j]+' '+phrases[i][j],field=document.createElement('input');field.placeholder='変更後の言葉（任意）';field.setAttribute('aria-label',s+'の変更');field.value=custom.get(i)||'';
+field.oninput=()=>{custom.set(i,field.value);update()};$('changes').append(document.createTextNode(s),field)
+}
+function update(){let a=lines.slice(),fee=0;for(let [i,{j}] of [...picks].sort((a,b)=>a[0]-b[0])){let v=(custom.get(i)||'').trim();if(v===phrases[i][j])v='';if(v)fee+=300;a.push('☑ '+(i+1)+letters[j]+' '+phrases[i][j]+(v?' → '+v:''))}
+if(fee)a.push('言葉の変更料金 ＋'+fee+'円');$('out').value=a.join('\n');$('msg').textContent='';$('count').textContent=n+' / '+max+' 個';$('remain').textContent=(d>0?'あと'+d+'個':d<0?-d+'個外してください':'選択完了')+(fee?'　＋'+fee+'円':'');$('copy').disabled=d!==0}
+update()}
+$('plan').onchange=render;render();
+$('copy').onclick=async()=>{let s=$('out').value;try{await navigator.clipboard.writeText(s)}catch(e){$('out').focus();$('out').select();$('out').setSelectionRange(0,s.length);try{if(!document.execCommand('copy'))throw Error()}catch{$('msg').textContent='返信内容を長押ししてコピーしてください。';return}}$('msg').textContent='コピーしました。公式LINEに貼り付けて送信してください。'}
+</script></html>
