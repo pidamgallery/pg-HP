@@ -9,13 +9,33 @@ label{display:flex;align-items:center;gap:9px;padding:10px;background:white;bord
 @media print{body{background:white;font-size:10pt;color:#111}main{width:100%;padding:0}footer,details,#preview,header button,.screen,aside{display:none}h1{font-size:17pt;margin:2mm 0}p{margin:1mm 0}.grid{grid-template-columns:8mm repeat(3,1fr);gap:0}.head,.n,label{min-height:0;height:8.3mm;border:.3pt solid #aababb;border-radius:0;padding:1mm;display:flex;align-items:center;margin:0}.head,.n{position:static;justify-content:center;color:#111;background:white;grid-row:auto}i{display:none}input[type=checkbox]{width:4mm;height:4mm}select{padding:0}b.brand{font-size:15pt}}
 
 .pair{display:grid;grid-template-columns:1.13fr 1fr;gap:8px;margin:15px 0 10px}.pair select{display:block;width:100%;min-width:0;font-size:clamp(14px,4vw,16px);padding:10px 2px;color:#164f46}.pair b{min-width:0;font-size:14px}.pricebox{background:#e6f2ec;border-radius:12px;padding:12px;color:#174f46}.pricebox strong{font-size:20px}#money{font-size:14px;color:#185b50}.tip{font-size:13px}#copy{flex-shrink:0}footer small{max-width:46vw}main{padding-bottom:170px}@media(max-width:365px){#copy{padding:12px 6px;font-size:13px}}@media print{.tip,aside{display:none}.pair{margin:0}.pair select{padding:0}.pricebox{padding:0}.pricebox strong{font-size:12pt}.grid{margin-top:1mm}.head,.n,label{height:7.8mm}}
+
+.orderinfo{border:1px solid #d5dfdb;border-radius:14px;background:#fff;padding:16px;margin:18px 0;overflow-wrap:anywhere}
+.orderinfo h2,.orderinfo legend{font-size:16px;font-weight:bold;margin:0;padding:0}
+.orderinfo p{font-size:14px;margin:4px 0 10px}
+#pet{font-size:16px;width:100%;border:1px solid #91afa9;border-radius:8px;padding:10px;color:inherit}
+#suggestion{background:#eff6f3;border-radius:8px;padding:10px;margin:8px 0 0;color:#205849}
+.orderinfo fieldset{margin:16px 0 0;padding:0;border:0;min-width:0}
+.choices{display:flex;gap:8px;flex-wrap:wrap}.choices label{flex:1 1 180px;--c:#22675c;--p:#e7f4ef;font-size:15px}.choices input{width:19px;height:19px;margin:0;flex:none}
+@media print{main{padding:0}.orderinfo{margin:1mm 0;padding:1mm 2mm}.orderinfo h2,.orderinfo legend,.choices label,#pet{font-size:9pt}.orderinfo p{font-size:8pt;margin:0}.orderinfo fieldset{margin:1mm 0}.orderinfo #pet{width:45%;height:6mm;padding:0}.orderinfo h2{display:inline}.choices label,.grid label,.grid .head,.grid .n{height:6.5mm}.choices input{width:3mm;height:3mm}#suggestion{padding:0;margin:0}.orderinfo .screen{display:none}}
+@media print{body{line-height:1.24;font-size:9pt}header,h1{display:none}.orderinfo{padding:1mm}.orderinfo p{line-height:1.2}.grid .head,.grid .n,.grid label{height:6mm;min-height:0;padding:0 1mm}.pair select{font-size:9pt}.orderinfo h2:before{content:"Pidam Gallery　"}.orderinfo #suggestion{display:none}.choices{flex-wrap:nowrap}.grid{grid-template-columns:8mm repeat(3,1fr)}}
 </style><main><header><b class="brand">Pidam Gallery</b><button onclick="print()">印刷する</button></header>
 <h1>動くLINEスタンプ｜フレーズ選択</h1>
 <aside><b>お写真は、公式LINEのトークへ</b><br>お顔がはっきり写った明るいお写真をお送りください。全身や別の角度のお写真もあれば、ぜひ一緒にお願いします。</aside>
 <div class="pair"><b>① スタイル<select id="styleChoice" aria-label="スタイル" required><option value="">選んでください</option><option value="2D">2D イラスト風</option><option value="3D">3D リアル風</option></select></b><b>② 個数<select id="plan" aria-label="個数"><option value="16">16個セット</option><option value="24">24個セット</option></select></b></div>
 <div class="pricebox"><strong id="quote" aria-live="polite"></strong><small id="breakdown"></small></div>
 <p class="tip">言葉の変更は1件＋300円です。LINEでのスタンプ購入代金は別途かかります。お写真とご希望を確認後、正式な制作料金をご案内します。お振り込みはご案内までお待ちください。</p>
-<p>26種類から、使いたい言葉の左にチェックを入れてください。番号ごとに A（人）・B（犬）・C（猫）を自由に組み合わせられます。<br>例　① A おはよう　② B こんにちワン　③ C こんばんはニャ</p>
+<section class="orderinfo">
+<h2 id="petLabel">③ ペットのお名前（任意）</h2>
+<p class="screen" id="petNote">タイトルに使いたい呼び方をそのまま入力してください。「君」「ちゃん」などもご希望の場合は一緒にご記入ください。お名前を入れない場合は空欄で大丈夫です。</p>
+<input id="pet" aria-labelledby="petLabel" aria-describedby="petNote" autocomplete="off" placeholder="例　ジョン君、コロちゃん、モモ">
+<p id="suggestion">タイトル案　<strong id="petTitle"></strong></p>
+<fieldset><legend>④ 完成作品のSNS投稿について（任意）</legend>
+<p>Pidam GalleryのSNSで、完成したスタンプを制作実績として紹介してもよろしいですか？ 元のお写真やお客様のお名前は掲載しません。</p>
+<div class="choices"><label><input type="radio" name="sns" value="許可します">許可します</label><label><input type="radio" name="sns" value="許可しません">許可しません</label></div>
+<p style="margin:8px 0 0">「許可します」を選んだ場合も、投稿前に掲載先と作品をご確認いただきます。未選択の場合は投稿しません。どちらを選んでも料金は変わりません。</p>
+</fieldset></section>
+<p><b>⑤ フレーズ選択</b><br>26種類から、使いたい言葉の左にチェックを入れてください。番号ごとに A（人）・B（犬）・C（猫）を自由に組み合わせられます。<br>例　① A おはよう　② B こんにちワン　③ C こんばんはニャ</p>
 <p class="screen">同じ番号で別の言葉を選ぶと切り替わります。もう一度押すと解除できます。</p>
 <div class="grid" id="list"><div class="head">No.</div><div class="head a">A　人</div><div class="head b">B　犬</div><div class="head c">C　猫</div></div>
 <details id="opts"><summary>言葉を変更する場合（1フレーズ＋300円）</summary>変更したい番号にだけ、新しい言葉をご入力ください。<div id="changes"></div></details>
@@ -52,8 +72,15 @@ $('quote').textContent=style?'制作料金の目安　'+estimate:'スタイル�
 $('breakdown').textContent=style?'基本 '+yen(base)+'〜 ＋ 言葉の変更 '+fee/300+'件 '+yen(fee):'2D イラスト風 ／ 3D リアル風';
 $('money').textContent=style?style+'　'+estimate:'スタイル未選択';
 a.splice(1,0,'スタイル：'+(style==='2D'?'2D イラスト風':style==='3D'?'3D リアル風':'未選択'));
+const name=$('pet').value.trim();
+const title=name ? name+'の動くLINEスタンプ' : '';
+$('petTitle').textContent=title||'（お名前を入れると表示されます）';
+const sns=document.querySelector('input[name="sns"]:checked')?.value;
+a.splice(2,0,'ペットのお名前：'+(name||'記入なし'),...(title?['タイトル案：'+title]:[]),'完成作品のSNS投稿：'+(sns||'未選択（投稿不可）')+(sns==='許可します'?'（投稿前に掲載先・作品を確認）':''));
 if(style)a.push($('breakdown').textContent,'制作料金の目安：'+estimate+'（スタンプ購入代金別）');
 $('out').value=a.join('\n');$('msg').textContent='';$('count').textContent=n+' / '+max+' 個';$('remain').textContent=(d>0?'あと'+d+'個':d<0?-d+'個外してください':(style?'選択完了':'スタイルを選んでください'));$('copy').disabled=d!==0||!style}
+$('pet').oninput=update;
+document.querySelectorAll('input[name="sns"]').forEach(r=>r.onchange=update);
 update()}
 $('styleChoice').onchange=render;$('plan').onchange=render;render();
 $('copy').onclick=async()=>{let s=$('out').value;try{await navigator.clipboard.writeText(s)}catch(e){$('out').focus();$('out').select();$('out').setSelectionRange(0,s.length);try{if(!document.execCommand('copy'))throw Error()}catch{$('msg').textContent='返信内容を長押ししてコピーしてください。';return}}$('msg').textContent='コピーしました。公式LINEに貼り付けて送信してください。'}
