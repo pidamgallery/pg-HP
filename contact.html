@@ -191,7 +191,7 @@
           </select>
         </label>
         <label class="field" id="friend-field" hidden>
-          <span class="label-row">ご紹介者のお名前 <span class="hint">任意</span></span>
+          <span class="label-row">ご紹介者のお名前 <span class="hint required" aria-hidden="true">必須</span></span>
           <input class="text-field" type="text" id="referral-friend" name="referralFriend" autocomplete="off" placeholder="紹介してくださった方のお名前" disabled>
         </label>
       </div>
@@ -269,6 +269,8 @@
       const showFriend = movingStickers.checked && referral.value === "友人・知人からの紹介";
       friendField.hidden = !showFriend;
       friend.disabled = !showFriend;
+      friend.required = showFriend;
+      friend.setCustomValidity(showFriend && !friend.value.trim() ? "ご紹介者のお名前を入力してください。" : "");
       if (!showFriend) friend.value = "";
       const applicable = movingStickers.checked;
       referralPanel.hidden = !applicable;
@@ -307,6 +309,7 @@
     form.addEventListener("input", () => {
       formRevision += 1;
       customerName.setCustomValidity("");
+      friend.setCustomValidity(friend.required && !friend.value.trim() ? "ご紹介者のお名前を入力してください。" : "");
       clearResult();
     });
 
@@ -348,7 +351,7 @@
       clearResult();
       customerName.setCustomValidity(customerName.value.trim() ? "" : "お名前を入力してください。");
       updateReferralField();
-      if (!customerName.reportValidity() || !referral.reportValidity() || !shop.reportValidity()) return;
+      if (!customerName.reportValidity() || !referral.reportValidity() || !shop.reportValidity() || !friend.reportValidity()) return;
 
       const revision = formRevision;
       copy.disabled = true;
