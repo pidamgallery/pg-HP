@@ -61,7 +61,7 @@
       border-radius: .6rem;
       font-weight: 400;
     }
-    #shop-field { margin-top: 1rem; }
+    #shop-field, #friend-field { margin-top: 1rem; }
     #sticker-referral-panel select { min-width: 0; font: inherit; font-weight: 400; }
     textarea { resize: vertical; }
     fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
@@ -190,6 +190,10 @@
             <option>Petcare Salon 雅</option>
           </select>
         </label>
+        <label class="field" id="friend-field" hidden>
+          <span class="label-row">ご紹介者のお名前 <span class="hint">任意</span></span>
+          <input class="text-field" type="text" id="referral-friend" name="referralFriend" autocomplete="off" placeholder="紹介してくださった方のお名前" disabled>
+        </label>
       </div>
       <div class="panel">
         <fieldset>
@@ -258,7 +262,14 @@
     const shopField = document.querySelector("#shop-field");
     const shop = document.querySelector("#referral-shop");
 
+    const friendField = document.querySelector("#friend-field");
+    const friend = document.querySelector("#referral-friend");
+
     function updateReferralField() {
+      const showFriend = movingStickers.checked && referral.value === "友人・知人からの紹介";
+      friendField.hidden = !showFriend;
+      friend.disabled = !showFriend;
+      if (!showFriend) friend.value = "";
       const applicable = movingStickers.checked;
       referralPanel.hidden = !applicable;
       referral.disabled = !applicable;
@@ -306,6 +317,7 @@
         ["お問い合わせの種類", data.getAll("type").join("、")],
         ["動くLINEスタンプの紹介元", data.get("stickerReferral")],
         ["ご紹介いただいたお店・施設名", data.get("referralShop")],
+        ["ご紹介者のお名前", data.get("referralFriend")?.trim()],
         ["ご希望", data.getAll("request").join("、")],
         ["お問い合わせ内容", data.get("details").trim()]
       ];
